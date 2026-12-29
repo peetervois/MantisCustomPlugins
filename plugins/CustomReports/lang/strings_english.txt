@@ -24,4 +24,7 @@
    $s_plugin_CustomReports_query_invalid_keywords = 'Query may only contain SELECT\'s and no DDL or DCL keywords.';
    $s_plugin_CustomReports_smart_filter_placeholder = 'Filter (e.g. error -closed)...';
    $s_plugin_CustomReports_select_report = '--- Select report ---';
+   $s_plugin_CustomReports_chart_show_table = 'Show table';
+   $s_plugin_CustomReports_chart_hide_table = 'Hide table';
+   $s_plugin_CustomReports_chart_filtered = 'Filtered rows';
 ?>

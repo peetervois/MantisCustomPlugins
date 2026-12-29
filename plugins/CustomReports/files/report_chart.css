@@ -1,0 +1,128 @@
+.cr-chart {
+    margin: 0;
+    background: white;
+    break-inside: avoid;
+}
+.cr-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.cr-chart svg:focus-visible {
+    outline: 2px solid #2775ac;
+    outline-offset: -2px;
+}
+@media print {
+    #cr-chart-page .space-10,
+    #cr-chart-page .breadcrumbs,
+    #cr-chart-page .footer,
+    #cr-chart-page .widget-toolbar,
+    #cr-chart-page .widget-box:has(#report_id_select),
+    #cr-chart-page .cr-sortable-col i {
+        display: none !important;
+    }
+    #cr-chart-page .table-responsive {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+    #cr-chart-page #custom_report_table {
+        font-size: 10pt;
+    }
+    #cr-chart-page #custom_report_table th,
+    #cr-chart-page #custom_report_table td {
+        padding: 2px 6px;
+        line-height: 1.15;
+    }
+    #cr-chart-page .widget-box {
+        border: none;
+    }
+    #cr-chart-page .widget-header {
+        border: none;
+        break-after: avoid;
+    }
+    #cr-chart-page .widget-title {
+        font-weight: bold;
+    }
+}
+@media screen and (max-width: 767px) {
+    #cr-chart-page #report_id_select,
+    #cr-chart-page #period_container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 0 8px !important;
+    }
+    #cr-chart-page #period_container label {
+        display: inline-block;
+        min-width: 100px;
+        margin-left: 0 !important;
+    }
+    #cr-chart-page #period_container input {
+        display: inline-block;
+        width: calc(100% - 115px) !important;
+        max-width: none !important;
+        margin: 2px 0;
+    }
+}
+#cr-toggle[hidden], .cr-chart[hidden], #cr-chart-page .table-responsive[hidden] {
+    display: none !important;
+}
+#cr-toggle {
+    margin-right: 6px;
+    background: #275b83 !important;
+    border-color: #275b83 !important;
+    color: #fff !important;
+    text-shadow: none !important;
+    line-height: 1.4;
+}
+#cr-toggle:hover, #cr-toggle:focus {
+    background: #183c5b !important;
+    border-color: #183c5b !important;
+}
+@media screen and (max-width: 1150px) {
+    #cr-chart-page .widget-header:has(#cr-toggle) .widget-toolbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 4px 0 8px !important;
+        float: none;
+        clear: both;
+        height: auto;
+    }
+    #cr-chart-page #smart_filter {
+        width: min(68vw, 230px) !important;
+        max-width: none !important;
+    }
+}
+@media screen and (max-width: 540px) {
+    #cr-chart-page #custom_report_table th[data-chart] {
+        font-size: 11px;
+        white-space: normal !important;
+        vertical-align: bottom;
+    }
+    #cr-chart-page #custom_report_table th .fa-sort {
+        display: none;
+    }
+    #cr-chart-page #custom_report_table td {
+        font-size: 12px;
+        padding: 4px;
+    }
+    #cr-chart-page .widget-toolbar:has(#cr-toggle) > div {
+        flex-basis: 100%;
+        margin-right: 10px !important;
+    }
+    #cr-chart-page #smart_filter {
+        width: 100% !important;
+    }
+}
+/* Match MantisBT's smaller page gutters on narrow screens. */
+@media screen and (max-width: 767px) {
+    #cr-chart-page .row:has(> .col-xs-12 .cr-chart) {
+        margin-left: -8px;
+        margin-right: -8px;
+    }
+    #cr-chart-page .row > .col-xs-12:has(.cr-chart) {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}

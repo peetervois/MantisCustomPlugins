@@ -42,8 +42,10 @@ if ($t_row) {
         $t_all_rows[] = $row;
     }
 
+    custom_reports_prepare_chart( $t_all_rows );
+
     # 5. APLICAR FILTRO INTELIGENTE (Simulando el JS)
-    if (!empty($t_filter)) {
+    if ($t_filter !== '') {
         $t_tokens = preg_split('/\s+/', strtolower(trim($t_filter)));
         $t_filtered_rows = array();
         

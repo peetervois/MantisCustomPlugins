@@ -4,7 +4,7 @@ class CustomReportsPlugin extends MantisPlugin {
         $this->name = 'Custom Reports';
         $this->description = 'Reportes SQL personalizados.';
         $this->page = 'config_page';
-        $this->version = '2.1.1';
+        $this->version = '2.2.0';
         $this->requires = array( 'MantisCore' => '2.0.0' );
         $this->author = 'Cristobal Montenegro / Based on the work of Vincent Sels';
     }
