@@ -33,5 +33,15 @@
     "file": "07-burnup-the-midnight-orchard.sql",
     "name": "The Midnight Orchard | Story points burnup",
     "period": true
+  },
+  {
+    "file": "08-burnup-burndown.sql",
+    "name": "Lantern Reef | Burnup and burndown (story points)",
+    "period": true
+  },
+  {
+    "file": "09-points-by-project.sql",
+    "name": "Story points by project | Completed and remaining",
+    "period": false
   }
 ]
