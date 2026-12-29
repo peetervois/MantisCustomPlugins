@@ -42,7 +42,13 @@ if ( $f_selected_report_id > 0 ) {
     }
 }
 
-layout_page_header( lang_get( 'plugin_CustomReports_custom_reports' ) );
+$t_chart = custom_reports_prepare_chart( $t_result );
+layout_page_header_begin( lang_get( 'plugin_CustomReports_custom_reports' ) );
+if ( $t_chart ) {
+    echo '<link rel="stylesheet" href="' . string_attribute( plugin_file( 'report_chart.css' ) ) . '">';
+    echo '<script defer src="' . string_attribute( plugin_file( 'report_chart.js' ) ) . '"></script>';
+}
+layout_page_header_end( $t_chart ? 'cr-chart-page' : null );
 layout_page_begin();
 ?>
 
@@ -86,6 +92,12 @@ layout_page_begin();
     <input type="text" id="smart_filter" placeholder="<?php echo plugin_lang_get( 'smart_filter_placeholder' ) ?>" class="form-control input-sm" autocomplete="off" style="width: 250px; padding-left: 32px !important; display: inline-block;" />
 </div>
                     
+                    <?php if ( $t_chart ) { ?>
+                    <button id="cr-toggle" type="button" class="btn btn-sm btn-default btn-round"
+                            aria-controls="custom_report_table" aria-expanded="true" hidden
+                            data-show="<?php echo string_attribute( plugin_lang_get( 'chart_show_table' ) ) ?>"
+                            data-hide="<?php echo string_attribute( plugin_lang_get( 'chart_hide_table' ) ) ?>"></button>
+                    <?php } ?>
                     <a id="export_btn" href="<?php echo plugin_page( 'export_report_page' ) . '&report_id=' . $f_selected_report_id . '&param_period_start=' . $f_param_period_start . '&param_period_end=' . $f_param_period_end; ?>" 
                        class="btn btn-sm btn-success btn-round" style="background-color: #449d44 !important; border-color: #398439 !important; color: white !important; display: inline-block; vertical-align: middle;">
                         <i class="fa fa-file-excel-o"></i> <strong><?php echo lang_get( 'plugin_CustomReports_export_to_excel' ) ?></strong>
@@ -94,6 +106,11 @@ layout_page_begin();
             </div>
             <div class="widget-body">
                 <div class="widget-main no-padding">
+                    <?php if ( $t_chart ) { ?>
+                    <div class="cr-chart" id="cr-chart" hidden
+                         data-filtered="<?php echo string_attribute( plugin_lang_get( 'chart_filtered' ) ) ?>"
+                         data-title="<?php echo string_attribute( $f_selected_report['name'] ) ?>"></div>
+                    <?php } ?>
                     <div class="table-responsive" style="max-height: 70vh; overflow-y: auto;">
                         <table class="table table-striped table-bordered table-condensed table-hover" id="custom_report_table">
                             <thead>
@@ -101,7 +118,16 @@ layout_page_begin();
                                     <?php 
                                     $col_index = 0;
                                     foreach (array_keys($t_result[0]) as $k) {
-                                        echo "<th class='cr-sortable-col' data-col='{$col_index}' style='cursor:pointer; white-space: nowrap;' title='Clic para ordenar'>" . string_display_line($k) . " <i class='fa fa-sort' style='color:#ccc; margin-left: 5px;'></i></th>";
+                                        $t_role = isset( $t_chart[$k] ) ? $t_chart[$k] : null;
+                                        $t_label = $t_role ? $t_role['label'] : $k;
+                                        $t_attr = '';
+                                        if ( $t_role ) {
+                                            $t_attr = ' data-chart="' . $t_role['type'] . '" data-label="' . string_attribute( $t_label ) . '"';
+                                            if ( $t_role['type'] === 'percent' ) {
+                                                $t_label .= ' (%)';
+                                            }
+                                        }
+                                        echo "<th class='cr-sortable-col'{$t_attr} data-col='{$col_index}' style='cursor:pointer; white-space: nowrap;' title='Clic para ordenar'>" . string_display_line( $t_label ) . " <i class='fa fa-sort' style='color:#ccc; margin-left: 5px;'></i></th>";
                                         $col_index++;
                                     } 
                                     ?>
@@ -110,7 +136,7 @@ layout_page_begin();
                             <tbody>
                                 <?php foreach ($t_result as $r) {
                                     echo "<tr>";
-                                    foreach ($r as $v) echo "<td>" . string_display_line($v) . "</td>";
+                                    foreach ($r as $v) echo "<td>" . string_display_line( (string)$v ) . "</td>";
                                     echo "</tr>";
                                 } ?>
                             </tbody>

@@ -23,4 +23,7 @@
    $s_plugin_CustomReports_query_invalid_keywords = 'La consulta solo debe contener sentencias SELECT, no comandos DDL o DCL.';
    $s_plugin_CustomReports_smart_filter_placeholder = 'Filtrar (ej. error -cerrado)...';
    $s_plugin_CustomReports_select_report = '--- Seleccionar reporte ---';
+   $s_plugin_CustomReports_chart_show_table = 'Mostrar tabla';
+   $s_plugin_CustomReports_chart_hide_table = 'Ocultar tabla';
+   $s_plugin_CustomReports_chart_filtered = 'Filas filtradas';
 ?>

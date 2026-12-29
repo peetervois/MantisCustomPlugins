@@ -80,7 +80,7 @@ jQuery(document).ready(function() {
             jQuery('#custom_report_table tbody tr').show();
         } else {
             jQuery('#custom_report_table tbody tr').each(function() {
-                var rowText = jQuery(this).text().toLowerCase();
+                var rowText = Array.from(this.cells, cell => cell.textContent).join(' ').toLowerCase();
                 var showRow = true;
 
                 for (var i = 0; i < tokens.length; i++) {
@@ -131,6 +131,10 @@ jQuery(document).ready(function() {
             var valA = jQuery(a).children('td').eq(colIndex).text().trim();
             var valB = jQuery(b).children('td').eq(colIndex).text().trim();
             
+            // parseFloat would compare only the year of an ISO date.
+            if (/^\d{4}-\d{2}-\d{2}$/.test(valA) && /^\d{4}-\d{2}-\d{2}$/.test(valB)) {
+                return valA.localeCompare(valB) * direction;
+            }
             // Detección automática de números (como tu campo Monto: 2995190.36)
             var numA = parseFloat(valA.replace(/[^0-9.-]+/g, ""));
             var numB = parseFloat(valB.replace(/[^0-9.-]+/g, ""));

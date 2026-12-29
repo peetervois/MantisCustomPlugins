@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Custom Reports SVG checks</title>
+<link rel="stylesheet" href="../../plugins/CustomReports/files/report_chart.css">
+<style>
+body { max-width: 860px; margin: 2rem auto; font: 16px system-ui, sans-serif; color: #20344b; }
+table { width: 100%; text-align: left; }
+th, td { padding: .5rem; border-bottom: 1px solid #dce5eb; }
+#result { font-weight: bold; }
+</style>
+<h1>Custom Reports SVG checks</h1>
+<p id="result" role="status">Waiting for the chart script…</p>
+<button type="button" id="cr-toggle" data-show="Show table" data-hide="Hide table" hidden></button>
+<input type="hidden" id="smart_filter">
+<div class="cr-chart" data-title="Room usage" data-filtered="Filtered rows" hidden></div>
+<div>
+<table id="custom_report_table">
+    <thead><tr>
+        <th data-chart="x" data-label="Session">Session</th>
+        <th data-chart="percent" data-label="Booked">Booked (%)</th>
+        <th data-chart="step_dashed" data-label="Seats">Seats</th>
+        <th data-chart="value" data-label="Budget">Budget</th>
+        <th data-chart="step_area" data-label="Occupied">Occupied</th>
+    </tr></thead>
+    <tbody>
+        <tr><td>Morning</td><td>25</td><td>4</td><td>90000</td><td>1</td></tr>
+        <tr><td>Afternoon</td><td>75</td><td>8</td><td>98765</td><td>6</td></tr>
+        <tr><td>Evening</td><td>50</td><td>8</td><td>98765</td><td>4</td></tr>
+    </tbody>
+</table>
+</div>
+<script src="../../plugins/CustomReports/files/report_chart.js"></script>
+<script>
+'use strict';
+const result = document.getElementById('result');
+function check(condition, message) {
+    if (!condition) {
+        result.textContent = 'FAIL — ' + message;
+        throw new Error(message);
+    }
+}
+const chart = document.querySelector('.cr-chart svg');
+check(chart, 'Missing SVG');
+const lines = chart.querySelectorAll('path[stroke]');
+check(lines.length === 2, 'Display metrics were plotted');
+check(lines[0].getAttribute('stroke-dasharray') !== 'none', 'Expected a dashed series');
+check([...lines].every(path => /H.*V/.test(path.getAttribute('d'))), 'Missing steps');
+check(chart.querySelector('path[fill-opacity]'), 'Missing area fill');
+const ticks = [...chart.querySelectorAll('text[text-anchor="end"]')].map(n => n.textContent).filter(v => /^\d+$/.test(v));
+check(Math.max(...ticks.map(Number)) === 8, 'A display metric changed the scale');
+const description = chart.querySelector('desc');
+check(description.textContent.includes('Booked 50%. Seats 8. Budget 98,765. Occupied 4'), 'Incorrect metric order or formatting');
+chart.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+check(description.textContent.includes('Afternoon. Booked 75%'), 'Keyboard inspection did not update metrics');
+chart.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+check(description.textContent.includes('Evening. Booked 50%'), 'Escape did not restore the last row');
+const toggle = document.getElementById('cr-toggle');
+const panel = document.getElementById('custom_report_table').parentElement;
+toggle.click();
+check(panel.hidden, 'The table did not collapse');
+toggle.click();
+check(!panel.hidden, 'The table did not reopen');
+result.textContent = 'PASS — SVG chart checks passed.';
+</script>
+</html>
