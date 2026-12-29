@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-summary.sql",
+    "name": "Story points by project",
+    "period": false
+  },
+  {
+    "file": "02-releases.sql",
+    "name": "Release progress",
+    "period": false
+  },
+  {
+    "file": "03-unestimated.sql",
+    "name": "Stories waiting for an estimate",
+    "period": false
+  },
+  {
+    "file": "04-stories.sql",
+    "name": "Story book",
+    "period": false
+  },
+  {
+    "file": "05-burnup-skywhale-post.sql",
+    "name": "Skywhale Post | Story points burnup",
+    "period": true
+  },
+  {
+    "file": "06-burnup-lantern-reef.sql",
+    "name": "Lantern Reef | Story points burnup",
+    "period": true
+  },
+  {
+    "file": "07-burnup-the-midnight-orchard.sql",
+    "name": "The Midnight Orchard | Story points burnup",
+    "period": true
+  }
+]

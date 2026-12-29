@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Skywhale Post",
+    "description": "A fleet of skywhales carries letters between floating islands. The winter mail run needs a route through the fog, a safe way to lower parcels and a plan for letters that miss their stop.",
+    "versions": ["First Flight", "Winter Mail"],
+    "stories": [
+      {"summary":"Mark a landing mast on each island","description":"As a pilot, I want to see the mast symbol on my chart so I can tell a landing site from a lighthouse in the fog.","points":3,"version":0,"day":0,"resolved":2,"closed":4,"reopened":null},
+      {"summary":"Weigh parcels in the saddle baskets","description":"As a loader, I want a bell to ring when one basket gets too heavy so the whale can fly level.","points":5,"version":0,"day":0,"resolved":5,"closed":7,"reopened":null},
+      {"summary":"Deliver letters to a moving island","description":"As a navigator, I want a tide table for drifting islands so I can plot where North Orchard will be at noon.","points":8,"version":0,"day":0,"resolved":9,"closed":12,"reopened":null},
+      {"summary":"Stamp envelopes with the flight date","description":"As a pen pal, I want a dated wing stamp so I can count how many nights my letter spent in the clouds.","points":0.5,"version":0,"day":0,"resolved":3,"closed":5,"reopened":null},
+      {"summary":"Lower a parcel without waking the whale","description":"As a courier, I want a quiet rope brake so I can make the dawn delivery while the whale sleeps.","points":5,"version":0,"day":0,"resolved":12,"closed":14,"reopened":null},
+      {"summary":"Reserve a dry pouch for paper stars","description":"As a child sending a folded star, I want a waterproof pouch so the creases survive the rain.","points":1.5,"version":1,"day":4,"resolved":15,"closed":20,"reopened":null},
+      {"summary":"Reroute mail around a thunderhead","description":"As a pilot, I want a second route around the storm front so I can deliver the winter mail without entering lightning country.","points":8,"version":1,"day":7,"resolved":19,"closed":24,"reopened":null},
+      {"summary":"Return a letter with no island name","description":"As a sorting clerk, I want a return tray for letters with incomplete addresses so they can travel back on the next flight.","points":2,"version":1,"day":11,"resolved":21,"closed":null,"reopened":null},
+      {"summary":"Light the last mast before dusk","description":"As a night pilot, I want the mast lamp to come on before sunset so I can find the last stop in low cloud.","points":3,"version":1,"day":16,"resolved":25,"closed":null,"reopened":null},
+      {"summary":"Carry a glass snow globe through turbulence","description":"As a glassblower, I want a padded harness for my snow globe so it reaches the island fair in one piece.","points":5,"version":1,"day":18,"resolved":null,"closed":null,"reopened":null},
+      {"summary":"Find a home for undelivered valentines","description":"As a postmaster, I want a way to reunite old valentines with their owners before the spring thaw.","points":null,"version":1,"day":24,"resolved":null,"closed":null,"reopened":null}
+    ]
+  },
+  {
+    "name": "Lantern Reef",
+    "description": "A coastal field station is building a listening trail around a reef that glows at night. Divers place underwater microphones and visitors hear shrimp, whales and the turning tide from the pier.",
+    "versions": ["Listening Pier", "Night Dive"],
+    "stories": [
+      {"summary":"Record the reef before sunrise","description":"As a biologist, I want ten minutes of sound from the reef before the first boat arrives so I can compare quiet and busy mornings.","points":5,"version":0,"day":0,"resolved":3,"closed":6,"reopened":null},
+      {"summary":"Give every underwater microphone a name","description":"As a diver, I want the name on each microphone to match its map pin so I can retrieve the right recorder in murky water.","points":1,"version":0,"day":0,"resolved":1,"closed":2,"reopened":null},
+      {"summary":"Separate snapping shrimp from boat noise","description":"As a listener on the pier, I want to hear the crackle of shrimp even when the ferry passes the bay.","points":8,"version":0,"day":0,"resolved":8,"closed":null,"reopened":14},
+      {"summary":"Show the tide beside each recording","description":"As a researcher, I want to see the tide height when a clip was recorded so I can compare the same pool at different depths.","points":3,"version":0,"day":0,"resolved":6,"closed":10,"reopened":null},
+      {"summary":"Build a listening bench for two","description":"As a visitor, I want two headphone sockets on the bench so I can share a whale call with a friend.","points":5,"version":0,"day":0,"resolved":10,"closed":13,"reopened":null},
+      {"summary":"Mark the first flash of plankton","description":"As a night diver, I want a single button to mark the first blue flash so I can find that moment in the recording later.","points":2.5,"version":1,"day":5,"resolved":16,"closed":21,"reopened":null},
+      {"summary":"Keep the buoys visible in a moonless bay","description":"As a skipper, I want shielded lights on the outer buoys so I can see the channel without lighting up the nesting beach.","points":5,"version":1,"day":5,"resolved":20,"closed":null,"reopened":null},
+      {"summary":"Map a second reef after the winter swell","description":"As a survey diver, I want a map of the new sand channels so I can plan a safe route to the second reef.","points":13,"version":1,"day":12,"resolved":null,"closed":null,"reopened":null},
+      {"summary":"Play a whole night in sixty seconds","description":"As a museum guide, I want a short recording of the reef from dusk to dawn so a school group can hear the change of shift.","points":8,"version":1,"day":18,"resolved":25,"closed":null,"reopened":null},
+      {"summary":"Translate whale calls into light pulses","description":"As a visitor who cannot hear the recording, I want a strip of light to follow the rhythm of each call.","points":5.5,"version":1,"day":22,"resolved":null,"closed":null,"reopened":null},
+      {"summary":"Trace the mystery hum at low tide","description":"As a field technician, I want to compare the hum at three microphones so I can locate its source before the next tide.","points":null,"version":1,"day":26,"resolved":null,"closed":null,"reopened":null}
+    ]
+  },
+  {
+    "name": "The Midnight Orchard",
+    "description": "An old railway orchard opens its gates for one night each winter. Visitors follow lanterns to rare fruit trees, learn their stories and take home a graft from the station master's pear tree.",
+    "versions": ["Open Gates", "Moonlit Harvest"],
+    "stories": [
+      {"summary":"Recover the station master's orchard map","description":"As a volunteer, I want to match the old planting map to the surviving trees so we can restore the missing variety names.","points":8,"version":0,"day":0,"resolved":7,"closed":9,"reopened":null},
+      {"summary":"Hang a brass tag on the oldest pear tree","description":"As a visitor, I want to read the year the oldest pear was planted so I can picture the station when it was new.","points":0.5,"version":0,"day":0,"resolved":2,"closed":4,"reopened":null},
+      {"summary":"Lead visitors from the platform to the gate","description":"As a passenger on the last train, I want a row of amber lamps to show me the path to the orchard.","points":3,"version":0,"day":0,"resolved":4,"closed":8,"reopened":null},
+      {"summary":"Make the gravel path easy to cross","description":"As a wheelchair user, I want a firm route from the gate to the tasting table so I can join the midnight tour.","points":5,"version":0,"day":0,"resolved":11,"closed":14,"reopened":null},
+      {"summary":"Ring the old train bell at midnight","description":"As the night host, I want a working bell rope so everyone in the orchard knows when the tasting begins.","points":2,"version":0,"day":0,"resolved":13,"closed":null,"reopened":null},
+      {"summary":"Collect a memory for each apple variety","description":"As an archivist, I want to record a local grower telling the story of each apple so visitors can listen beneath its tree.","points":8,"version":1,"day":8,"resolved":null,"closed":null,"reopened":null},
+      {"summary":"Wrap pear cuttings for the train ride home","description":"As a first-time grower, I want a cutting wrapped in damp cloth with a planting date so I can graft it at home.","points":2.5,"version":1,"day":10,"resolved":17,"closed":null,"reopened":null},
+      {"summary":"Open the abandoned glasshouse for tasting","description":"As a host, I want a dry tasting room in the old glasshouse so the tour can continue if it snows.","points":13,"version":1,"day":15,"resolved":null,"closed":null,"reopened":null},
+      {"summary":"Turn windfall apples into warm cider","description":"As a cook, I want enough windfall apples for a pot of cider so every visitor can warm up before the return train.","points":5,"version":1,"day":20,"resolved":24,"closed":null,"reopened":null},
+      {"summary":"Build a frost shelter for the lemon trees","description":"As a gardener, I want a shelter that fits over the lemon tubs so I can leave the trees beside the glasshouse on cold nights.","points":8,"version":1,"day":23,"resolved":null,"closed":null,"reopened":null},
+      {"summary":"Invite the last conductor to tell a story","description":"As a tour guide, I want the last conductor to describe the winter fruit trains so visitors know why the orchard grew here.","points":null,"version":1,"day":25,"resolved":null,"closed":null,"reopened":null}
+    ]
+  }
+]
