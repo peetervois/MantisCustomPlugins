@@ -1,5 +1,22 @@
 # Custom Reports column tests
 
+## Table and CSV sorting
+
+Run the same regression cases against the production JavaScript and PHP comparisons:
+
+```sh
+node tests/CustomReports/sorting.js
+php tests/CustomReports/sorting.php
+```
+
+No additional packages or MantisBT installation are required. Both commands exit with status 1 on failure. The shared [fixtures](sort-cases.json) specify ordered groups of equal values. Tests check every pair and both sort directions, including SQL order for ties.
+
+Sorting trims ASCII whitespace. Empty strings and NULL come first in ascending order, then finite signed decimal numbers (one dot or comma as the decimal separator, no grouping), then case-sensitive text in Unicode code point order. ISO `YYYY-MM-DD` dates therefore sort chronologically without date parsing. Exponents such as `1e2`, hexadecimal and malformed numbers remain text. Descending order reverses value comparisons and keeps SQL order for ties. Browser language and PHP locale do not change the result. Mixed columns use the same type order to keep the comparison transitive.
+
+The cases cover decimal commas, negative numbers, numeric SQL values, blanks, same-year dates, leap day, digit suffixes, accents, supplementary Unicode characters, and the `1e2`/`20` regression. The JavaScript test also starts from reversed rows to check the tie breaker after a previous sort. The PHP test covers invalid columns and empty results.
+
+## Chart columns
+
 Run [chart-columns.php](chart-columns.php) from the repository root with PHP CLI. No MantisBT installation, database or test framework is required.
 
 ```sh

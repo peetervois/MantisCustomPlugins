@@ -1,4 +1,32 @@
+// Keep this comparison in sync with custom_reports_compare_values in the API.
+function customReportsCompareValues(a, b) {
+    a = String(a == null ? '' : a).replace(/^[ \t\r\n\f\v]+|[ \t\r\n\f\v]+$/g, '');
+    b = String(b == null ? '' : b).replace(/^[ \t\r\n\f\v]+|[ \t\r\n\f\v]+$/g, '');
+    if (a === '' || b === '') return a === b ? 0 : (a === '' ? -1 : 1);
+
+    var decimal = /^[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/;
+    var numA = decimal.test(a) ? Number(a.replace(',', '.')) : NaN;
+    var numB = decimal.test(b) ? Number(b.replace(',', '.')) : NaN;
+    var numericA = Number.isFinite(numA);
+    var numericB = Number.isFinite(numB);
+    if (numericA && numericB) return numA === numB ? 0 : (numA < numB ? -1 : 1);
+    if (numericA !== numericB) return numericA ? -1 : 1;
+
+    // Unicode code point order is locale independent; ISO dates sort chronologically.
+    var charsA = Array.from(a);
+    var charsB = Array.from(b);
+    for (var i = 0; i < Math.min(charsA.length, charsB.length); i++) {
+        var diff = charsA[i].codePointAt(0) - charsB[i].codePointAt(0);
+        if (diff) return diff < 0 ? -1 : 1;
+    }
+    return charsA.length === charsB.length ? 0 : (charsA.length < charsB.length ? -1 : 1);
+}
+
 jQuery(document).ready(function() {
+    // Equal values retain SQL order, even after sorting another column first.
+    jQuery('#custom_report_table tbody tr').each(function(index) {
+        jQuery(this).data('sort-index', index);
+    });
     function activateCalendars() {
         var startInput = jQuery('#param_period_start');
         var endInput = jQuery('#param_period_end');
@@ -128,23 +156,11 @@ jQuery(document).ready(function() {
 
         // Función de ordenamiento
         rows.sort(function(a, b) {
-            var valA = jQuery(a).children('td').eq(colIndex).text().trim();
-            var valB = jQuery(b).children('td').eq(colIndex).text().trim();
+            var valA = jQuery(a).children('td').eq(colIndex).text();
+            var valB = jQuery(b).children('td').eq(colIndex).text();
             
-            // parseFloat would compare only the year of an ISO date.
-            if (/^\d{4}-\d{2}-\d{2}$/.test(valA) && /^\d{4}-\d{2}-\d{2}$/.test(valB)) {
-                return valA.localeCompare(valB) * direction;
-            }
-            // Detección automática de números (como tu campo Monto: 2995190.36)
-            var numA = parseFloat(valA.replace(/[^0-9.-]+/g, ""));
-            var numB = parseFloat(valB.replace(/[^0-9.-]+/g, ""));
-            
-            // Si ambas cadenas son interpretadas fielmente como números
-            if (!isNaN(numA) && !isNaN(numB) && valA.match(/^[\d.,-]+$/) && valB.match(/^[\d.,-]+$/)) {
-                return (numA - numB) * direction;
-            }
-            // Fallback texto
-            return valA.localeCompare(valB) * direction;
+            return customReportsCompareValues(valA, valB) * direction
+                || jQuery(a).data('sort-index') - jQuery(b).data('sort-index');
         });
         
         // Renderizar nuevo orden

@@ -38,6 +38,44 @@ if ( !function_exists( 'last_day_of_month' ) ) {
     }
 }
 
+/** Keep in sync with customReportsCompareValues in custom_reports.js. */
+function custom_reports_compare_values( $p_a, $p_b ) {
+    $t_a = trim( (string)$p_a, " \t\r\n\f\v" );
+    $t_b = trim( (string)$p_b, " \t\r\n\f\v" );
+    if ( $t_a === '' || $t_b === '' ) {
+        return $t_a === $t_b ? 0 : ( $t_a === '' ? -1 : 1 );
+    }
+
+    $t_decimal = '/^[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)\z/';
+    $t_num_a = (float)str_replace( ',', '.', $t_a );
+    $t_num_b = (float)str_replace( ',', '.', $t_b );
+    $t_numeric_a = preg_match( $t_decimal, $t_a ) && is_finite( $t_num_a );
+    $t_numeric_b = preg_match( $t_decimal, $t_b ) && is_finite( $t_num_b );
+    if ( $t_numeric_a && $t_numeric_b ) {
+        return $t_num_a <=> $t_num_b;
+    }
+    if ( $t_numeric_a !== $t_numeric_b ) {
+        return $t_numeric_a ? -1 : 1;
+    }
+    // UTF-8 byte order matches Unicode code point order, including ISO dates.
+    return strcmp( $t_a, $t_b ) <=> 0;
+}
+
+/** Sort CSV rows with SQL order as the tie breaker, including on PHP 7. */
+function custom_reports_sort_rows( &$p_rows, $p_column, $p_direction ) {
+    if ( !$p_rows ) return;
+    $t_keys = array_keys( $p_rows[0] );
+    if ( !isset( $t_keys[$p_column] ) ) return;
+    $t_key = $t_keys[$p_column];
+    $t_direction = $p_direction === 'desc' ? -1 : 1;
+    $t_order = array_keys( $p_rows );
+    usort( $t_order, function( $a, $b ) use ( $p_rows, $t_key, $t_direction ) {
+        return custom_reports_compare_values( $p_rows[$a][$t_key], $p_rows[$b][$t_key] ) * $t_direction
+            ?: ( $a <=> $b );
+    } );
+    $p_rows = array_map( function( $p_index ) use ( $p_rows ) { return $p_rows[$p_index]; }, $t_order );
+}
+
 /**
  * Return chart roles keyed by result column. Omit helper columns before either
  * HTML or CSV processing so both use the same filter values and sort indexes.

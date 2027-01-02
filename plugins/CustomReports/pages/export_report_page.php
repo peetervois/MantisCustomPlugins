@@ -76,23 +76,7 @@ if ($t_row) {
 
     # 6. APLICAR ORDENAMIENTO (Simulando el JS)
     if ($t_sort_col !== '' && is_numeric($t_sort_col)) {
-        $col_idx = (int)$t_sort_col;
-        
-        usort($t_all_rows, function($a, $b) use ($col_idx, $t_sort_dir) {
-            $keys = array_keys($a);
-            if (!isset($keys[$col_idx])) return 0;
-            $key = $keys[$col_idx];
-            
-            $valA = $a[$key];
-            $valB = $b[$key];
-            $direction = ($t_sort_dir === 'desc') ? -1 : 1;
-            
-            # Ordenar numéricamente si corresponde
-            if (is_numeric($valA) && is_numeric($valB)) {
-                return ($valA <=> $valB) * $direction;
-            }
-            return strnatcasecmp($valA, $valB) * $direction;
-        });
+        custom_reports_sort_rows( $t_all_rows, (int)$t_sort_col, $t_sort_dir );
     }
 
     # 7. FORZAR DESCARGA DEL CSV FINAL PROCESADO
